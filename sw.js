@@ -1,7 +1,7 @@
 /* 牧场物语 来吧！风之繁华集市 · 白金打卡清单 —— Service Worker
  * 应用外壳缓存优先，离线可用；带版本号，更新时整体替换。
  */
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = "sosgb-" + VERSION;
 
 const SHELL = [
