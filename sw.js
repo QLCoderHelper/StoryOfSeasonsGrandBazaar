@@ -1,7 +1,7 @@
 /* 牧场物语 来吧！风之繁华集市 · 白金打卡清单 —— Service Worker
  * 应用外壳缓存优先，离线可用；带版本号，更新时整体替换。
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "sosgb-" + VERSION;
 
 const SHELL = [
@@ -11,9 +11,10 @@ const SHELL = [
   "./assets/app.js",
   "./assets/data.js",
   "./manifest.webmanifest",
-  "./icons/icon.svg",
+  "./icons/favicon-32.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/apple-touch-icon.png",
   "./icons/icon-512-maskable.png"
 ];
 

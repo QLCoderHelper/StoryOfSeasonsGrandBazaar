@@ -17,6 +17,7 @@
 ## 数据来源
 
 - 奖杯名称、描述、稀有度：<https://www.psnine.com/psngame/43767>（中文奖杯列表，完美率 26.55%）。
+- 应用图标：PlayStation Store 的官方游戏图标（NPWR43767）。
 - 收集明细：腾讯文档《【牧场物语风之繁华集市】各项收集笔记》（作者：黑之翅膀）<https://docs.qq.com/sheet/DU3ZNTm9NQmNrVmVC>。
 
 明细按该笔记的分表整理，去掉了价格、天气、点位等表格字段，只保留「要收集什么」。游戏版本更新后条目可能略有出入，以游戏内图鉴为准。
@@ -43,7 +44,7 @@ assets/data.js             奖杯与明细数据（想增删条目只改这里�
 assets/app.js              渲染、勾选状态、筛选与搜索
 manifest.webmanifest       PWA 清单
 sw.js                      Service Worker（应用外壳缓存优先）
-icons/                     应用图标（SVG 与 192/512 PNG）
+icons/                     应用图标（192/512 PNG、maskable、favicon、touch icon）
 打开清单.command           本地起服务并打开页面
 ```
 
