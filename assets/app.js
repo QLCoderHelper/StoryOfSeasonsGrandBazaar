@@ -24,8 +24,8 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  function detailKey(taskId, groupName, item) {
-    return taskId + "::" + groupName + "::" + item;
+  function detailKey(taskId, groupName, item, shared) {
+    return (shared || taskId) + "::" + groupName + "::" + item;
   }
 
   /* ---------- build ---------- */
@@ -159,13 +159,16 @@
       var items = document.createElement("div");
       items.className = "detail-items";
 
-      group.items.forEach(function (item) {
-        var key = detailKey(task.id, group.name, item);
-        allItems.push({ key: key, task: task.id, group: group.name, item: item });
+      var shared = task.detail.shared || null;
+      group.items.forEach(function (raw) {
+        var name = typeof raw === "string" ? raw : raw.n;
+        var cond = typeof raw === "string" ? "" : (raw.c || "");
+        var key = detailKey(task.id, group.name, name, shared);
+        allItems.push({ key: key, task: task.id, group: group.name, item: name, cond: cond });
 
         var lab = document.createElement("label");
-        lab.className = "item";
-        lab.dataset.search = item.toLowerCase();
+        lab.className = cond ? "item has-cond" : "item";
+        lab.dataset.search = (name + " " + cond).toLowerCase();
         var inp = document.createElement("input");
         inp.type = "checkbox";
         inp.dataset.key = key;
@@ -177,9 +180,16 @@
           update();
         });
         var span = document.createElement("span");
-        span.textContent = item;
+        span.className = "item-name";
+        span.textContent = name;
         lab.appendChild(inp);
         lab.appendChild(span);
+        if (cond) {
+          var cspan = document.createElement("span");
+          cspan.className = "cond";
+          cspan.textContent = cond;
+          lab.appendChild(cspan);
+        }
         items.appendChild(lab);
       });
 
@@ -206,6 +216,18 @@
     wrap.appendChild(d);
     return wrap;
   }
+
+  /* 旧版本 key（未分组共享时）迁移到新 key，避免升级后勾选丢失 */
+  (function migrateLegacy() {
+    var changed = false;
+    allItems.forEach(function (i) {
+      var legacy = i.task + "::" + i.group + "::" + i.item;
+      if (legacy !== i.key && state.checked[legacy]) {
+        if (!state.checked[i.key]) { state.checked[i.key] = true; changed = true; }
+      }
+    });
+    if (changed) save();
+  })();
 
   /* ---------- update ---------- */
   var RING_LEN = 2 * Math.PI * 52;
@@ -238,8 +260,13 @@
     var cm = $("#countMain");
     if (cm) cm.textContent = done + " / " + total;
 
-    var dTotal = allItems.length;
-    var dDone = allItems.filter(function (i) { return state.checked[i.key]; }).length;
+    var seenKey = {};
+    var dTotal = 0, dDone = 0;
+    allItems.forEach(function (i) {
+      if (seenKey[i.key]) return;
+      seenKey[i.key] = 1; dTotal++;
+      if (state.checked[i.key]) dDone++;
+    });
     var cd = $("#countDetail");
     if (cd) cd.textContent = "明细 " + dDone + " / " + dTotal;
 
@@ -248,8 +275,13 @@
       var parts = el.dataset.groupCount.split("|");
       var tid = parts[0], gname = parts[1];
       var list = allItems.filter(function (i) { return i.task === tid && i.group === gname; });
-      var d = list.filter(function (i) { return state.checked[i.key]; }).length;
-      el.textContent = d + "/" + list.length;
+      var gseen = {}, gn = 0, gc = 0;
+      list.forEach(function (i) {
+        if (gseen[i.key]) return;
+        gseen[i.key] = 1; gn++;
+        if (state.checked[i.key]) gc++;
+      });
+      el.textContent = gc + "/" + gn;
     });
 
     // per task class + detail completeness hint
