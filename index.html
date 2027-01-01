@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>牧场物语 来吧！风之繁华集市 · 白金打卡清单</title>
+<meta name="description" content="《牧场物语 来吧！风之繁华集市》白金奖杯 TODO 清单，含收集明细，可离线使用、自动保存进度。">
+<meta name="theme-color" content="#4a6b52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#e9f0e4"/>
+        <path d="M14 30c0-6 4-12 10-12s10 6 10 12" fill="none" stroke="#4a6b52" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 18V9" stroke="#4a6b52" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 12c4-1 7-4 7-7-4 0-7 3-7 7z" fill="#7aa874"/>
+        <path d="M24 16c-4-1-7-4-7-7 4 0 7 3 7 7z" fill="#a7c79f"/>
+      </svg>
+      <div class="brand-text">
+        <h1>牧场物语 来吧！风之繁华集市</h1>
+        <p>白金奖杯打卡清单 · 全 41 座奖杯</p>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="ring" id="ring" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <span class="ring-label" id="ringLabel">0%</span>
+      </div>
+      <div class="progress-meta">
+        <strong id="countMain">0 / 41</strong>
+        <span>奖杯</span>
+        <em id="countDetail">明细 0 / 0</em>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="chips" role="tablist" aria-label="筛选">
+      <button class="chip is-on" data-filter="all" role="tab" aria-selected="true">全部</button>
+      <button class="chip" data-filter="todo" role="tab" aria-selected="false">未完成</button>
+      <button class="chip" data-filter="done" role="tab" aria-selected="false">已完成</button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="搜索奖杯或明细…" autocomplete="off">
+    </label>
+    <div class="actions">
+      <button class="ghost" id="toggleAllDetail">展开全部明细</button>
+      <button class="ghost" id="reset">清空进度</button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="platinum-band">
+    <article class="task task--platinum" data-task="t1">
+      <div class="task-row">
+        <span class="tier tier--platinum" title="白金">白金</span>
+        <label class="check">
+          <input type="checkbox" id="cb-t1" data-id="t1" disabled>
+          <span></span>
+        </label>
+        <div class="task-body">
+          <h2 class="task-title">煦风繁华集市<span class="pct">2.20%</span></h2>
+          <p class="task-desc">获得所有奖杯 · 全部完成后自动点亮</p>
+        </div>
+      </div>
+    </article>
+    <div class="platinum-stats">
+      <span><b>1</b>白金</span><span><b>3</b>金</span><span><b>13</b>银</span><span><b>24</b>铜</span><span class="muted">全服完美率 26.55%</span>
+    </div>
+  </section>
+
+  <div id="sections"></div>
+
+  <footer class="foot">
+    <p>奖杯名称、描述与稀有度来自 <a href="https://www.psnine.com/psngame/43767" target="_blank" rel="noopener">psnine</a>；
+      收集明细整理自 <a href="https://docs.qq.com/sheet/DU3ZNTm9NQmNrVmVC" target="_blank" rel="noopener">腾讯文档《各项收集笔记》</a>（作者：黑之翅膀）。</p>
+    <p class="muted">进度保存在本机浏览器，可离线使用；不收集任何数据。整理内容随游戏版本可能略有出入。</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
